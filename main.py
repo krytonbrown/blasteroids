@@ -42,12 +42,6 @@ def main():
                 running = False
                 return
         screen.fill("black")
-        
-        #print("delta time:", dt)
-       
-        #old individual update and draw calls for player replaced by group calls
-        #player_one.update(dt)
-        #player_one.draw(screen)
     
         updatable.update(dt)
         for asteroid in asteroids:
@@ -55,7 +49,11 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-            pass
+            for shot in shots:
+                if asteroid.collides_with(shot) == True:
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
         for object in drawable:
             object.draw(screen)
 
