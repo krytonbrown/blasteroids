@@ -1,10 +1,10 @@
 import pygame
-
+import sys
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH, PLAYER_RADIUS
 from player import *
 from asteroid import Asteroid
 from asteroidfield import AsteroidField 
-from logger import log_state
+from logger import log_state, log_event
 
 def main():
     print("Starting Asteroids with pygame version:", pygame.version.ver)
@@ -47,6 +47,12 @@ def main():
         #player_one.draw(screen)
     
         updatable.update(dt)
+        for asteroid in asteroids:
+            if asteroid.collides_with(player_one) == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+            pass
         for object in drawable:
             object.draw(screen)
 
